@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 using System.Collections;
 
 public class HireWorkerScript : MonoBehaviour
@@ -8,11 +9,21 @@ public class HireWorkerScript : MonoBehaviour
     public AddCurrency AddCurrency;
     public AddWorkers AddWorkers;
 
-    private int workerCost = 10;
+    [SerializeField] private int workerCost = 10;
+    [SerializeField] private int workerCostIncrease = 10;
+
     private bool isTimerRunning = false;
+    [SerializeField] private TMP_Text hireWorkerButtonLabel;
+
+    private void Awake()
+    {
+        if (hireWorkerButtonLabel == null && HireWorker != null)
+            hireWorkerButtonLabel = HireWorker.GetComponentInChildren<TMP_Text>(true);
+    }
 
     private void Start()
     {
+        SyncWorkers();
         UpdateButtonState();
         OnSomethingHappened();
     }
@@ -29,6 +40,9 @@ public class HireWorkerScript : MonoBehaviour
             HireWorker.interactable = AddCurrency != null &&
                                       AddCurrency.currencyAmount >= workerCost;
         }
+
+        if (hireWorkerButtonLabel != null)
+            hireWorkerButtonLabel.text = "Нанять рабочего\nЦена: " + workerCost;
     }
 
     public void OnSomethingHappened()
@@ -36,9 +50,7 @@ public class HireWorkerScript : MonoBehaviour
         UpdateButtonState();
 
         if (AddWorkers != null && AddWorkers.workerAmount > 0 && !isTimerRunning)
-        {
             StartCoroutine(AutoGoldIncome());
-        }
     }
 
     public void OnHireWorkerClick()
@@ -55,11 +67,13 @@ public class HireWorkerScript : MonoBehaviour
             return;
         }
 
-        AddCurrency.currencyAmount -= workerCost;
-        workerCost += 10;
+        if (!CurrencyData.Spend(workerCost))
+            return;
 
+        workerCost += workerCostIncrease;
         AddWorkers.AddWorker();
-        UpdateGoldUI();
+        SyncWorkers();
+        AddCurrency.RefreshUI();
         OnSomethingHappened();
     }
 
@@ -72,23 +86,20 @@ public class HireWorkerScript : MonoBehaviour
             yield return new WaitForSeconds(1f);
 
             if (AddCurrency == null || AddWorkers == null)
-            {
                 break;
-            }
 
-            AddCurrency.currencyAmount += AddWorkers.workerAmount;
-            UpdateGoldUI();
+            CurrencyData.Add(AddWorkers.workerAmount);
+            SyncWorkers();
+            AddCurrency.RefreshUI();
             OnSomethingHappened();
         }
 
         isTimerRunning = false;
     }
 
-    private void UpdateGoldUI()
+    private void SyncWorkers()
     {
-        if (AddCurrency != null && AddCurrency.currencyText != null)
-        {
-            AddCurrency.currencyText.text = "Валюта: " + AddCurrency.currencyAmount;
-        }
+        if (AddCurrency != null && AddWorkers != null)
+            AddCurrency.workersAmount = AddWorkers.workerAmount;
     }
 }
