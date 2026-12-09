@@ -451,8 +451,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0435
-    \u0432\u0430\u043B\u044E\u0442\u044B \u0432\u0430\u0448\u0435\u0439 \u0441\u0442\u0440\u0430\u043D\u044B...\u200B"
+  m_text: "\u200B"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1310,8 +1309,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0435
-    \u0432\u0430\u0448\u0435\u0439 \u0441\u0442\u0440\u0430\u043D\u044B...\u200B"
+  m_text: "\u200B"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1516,8 +1514,7 @@ MonoBehaviour:
   m_CaretColor: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
   m_CustomCaretColor: 0
   m_SelectionColor: {r: 0.65882355, g: 0.80784315, b: 1, a: 0.7529412}
-  m_Text: "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0435
-    \u0432\u0430\u043B\u044E\u0442\u044B \u0432\u0430\u0448\u0435\u0439 \u0441\u0442\u0440\u0430\u043D\u044B..."
+  m_Text: 
   m_CaretBlinkRate: 0.85
   m_CaretWidth: 1
   m_ReadOnly: 0
@@ -1602,9 +1599,6 @@ MonoBehaviour:
   HireWorker: {fileID: 500745631}
   AddCurrency: {fileID: 1995170981}
   AddWorkers: {fileID: 1633460750}
-  workerCost: 10
-  workerCostIncrease: 10
-  hireWorkerButtonLabel: {fileID: 0}
 --- !u!4 &426438982
 Transform:
   m_ObjectHideFlags: 0
@@ -2243,9 +2237,9 @@ RectTransform:
   m_Father: {fileID: 1899586603}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.029000001, y: 0.771}
-  m_AnchorMax: {x: 0.5402753, y: 0.84000003}
-  m_AnchoredPosition: {x: 0.46795654, y: 0.9000244}
-  m_SizeDelta: {x: 1.1100006, y: 1.7746}
+  m_AnchorMax: {x: 0.45379722, y: 0.846356}
+  m_AnchoredPosition: {x: 0.03878784, y: -0.5999756}
+  m_SizeDelta: {x: 0.25159836, y: -1.2254}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &878888134
 MonoBehaviour:
@@ -2294,8 +2288,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 21
+  m_fontSizeBase: 21
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -2577,7 +2571,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1090447535}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
@@ -2590,7 +2584,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Enter text...
+  m_text: "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0435
+    \u0432\u0430\u0448\u0435\u0439 \u0441\u0442\u0440\u0430\u043D\u044B..."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2708,6 +2703,9 @@ MonoBehaviour:
   - {fileID: 1108566243}
   countryNameInput: {fileID: 1317438925}
   currencyNameInput: {fileID: 414595213}
+  countryNameCounter: {fileID: 0}
+  currencyNameCounter: {fileID: 0}
+  confirmButton: {fileID: 276911511}
   flagDisplays:
   - {fileID: 1703770214}
   countryNameDisplays:
@@ -3210,8 +3208,7 @@ MonoBehaviour:
   m_CaretColor: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
   m_CustomCaretColor: 0
   m_SelectionColor: {r: 0.65882355, g: 0.80784315, b: 1, a: 0.7529412}
-  m_Text: "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0435
-    \u0432\u0430\u0448\u0435\u0439 \u0441\u0442\u0440\u0430\u043D\u044B..."
+  m_Text: 
   m_CaretBlinkRate: 0.85
   m_CaretWidth: 1
   m_ReadOnly: 0
@@ -4882,7 +4879,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1900712225}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
@@ -4895,7 +4892,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Enter text...
+  m_text: "\u0412\u0432\u0435\u0434\u0438\u0442\u0435 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u0435
+    \u0432\u0430\u043B\u044E\u0442\u044B \u0432\u0430\u0448\u0435\u0439 \u0441\u0442\u0440\u0430\u043D\u044B..."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -5084,7 +5082,14 @@ MonoBehaviour:
   emptyCellColor: {r: 0.35, g: 0.68, b: 0.35, a: 1}
   occupiedCellColor: {r: 0.24, g: 0.48, b: 0.25, a: 1}
   firstHousePrice: 100
-  priceIncreasePerHouse: 100
+  housePriceIncrease: 100
+  firstFactoryPrice: 500
+  factoryPriceIncrease: 250
+  workersPerHouse: 5
+  workplacesPerFactory: 10
+  firstWorkerPrice: 10
+  workerPriceIncrease: 10
+  incomePerWorkerPerSecond: 1
   purchaseMenuSize: {x: 250, y: 142}
 --- !u!1 &2102447603
 GameObject:
@@ -5119,9 +5124,9 @@ RectTransform:
   m_Father: {fileID: 1899586603}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.029000001, y: 0.8697627}
-  m_AnchorMax: {x: 0.5402753, y: 0.94200003}
-  m_AnchoredPosition: {x: -0.031982422, y: 2.4000244}
-  m_SizeDelta: {x: 2.106102, y: -1.2254}
+  m_AnchorMax: {x: 0.45379722, y: 0.9484068}
+  m_AnchoredPosition: {x: -0.45999146, y: 0.9000244}
+  m_SizeDelta: {x: 1.25, y: -4.2254}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2102447605
 MonoBehaviour:
@@ -5170,8 +5175,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 36
-  m_fontSizeBase: 36
+  m_fontSize: 21
+  m_fontSizeBase: 21
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18

@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using System;
+using System.Text;
 
 public static class PlayerCustomization
 {
@@ -42,10 +43,18 @@ public class CustomizationManager : MonoBehaviour
     [SerializeField] private TMP_InputField countryNameInput;
     [SerializeField] private TMP_InputField currencyNameInput;
 
+    [Header("Character Counters")]
+    [SerializeField] private TMP_Text countryNameCounter;
+    [SerializeField] private TMP_Text currencyNameCounter;
+
+    [Header("Confirmation")]
+    [SerializeField] private Button confirmButton;
+
     [Header("Game UI")]
     [SerializeField] private Image[] flagDisplays;
     [SerializeField] private TMP_Text[] countryNameDisplays;
 
+    private const int MaxNameLength = 10;
     private Sprite[] flagSprites;
     private int selectedFlagIndex;
 
@@ -71,7 +80,103 @@ public class CustomizationManager : MonoBehaviour
         if (mainMenuPanel != null)
             mainMenuPanel.SetActive(false);
 
+        ConfigureInputField(countryNameInput);
+        ConfigureInputField(currencyNameInput);
+
+        if (countryNameInput != null)
+            countryNameInput.onValueChanged.AddListener(OnInputChanged);
+
+        if (currencyNameInput != null)
+            currencyNameInput.onValueChanged.AddListener(OnInputChanged);
+
         UpdateFlag();
+        RefreshInputUI();
+    }
+
+    private void OnDestroy()
+    {
+        if (countryNameInput != null)
+            countryNameInput.onValueChanged.RemoveListener(OnInputChanged);
+
+        if (currencyNameInput != null)
+            currencyNameInput.onValueChanged.RemoveListener(OnInputChanged);
+    }
+
+    private void ConfigureInputField(TMP_InputField input)
+    {
+        if (input == null)
+            return;
+
+        input.characterLimit = MaxNameLength;
+        input.characterValidation = TMP_InputField.CharacterValidation.None;
+        input.onValidateInput = ValidateLetter;
+
+        if (input.textComponent != null)
+            input.textComponent.raycastTarget = false;
+
+        if (input.placeholder != null)
+            input.placeholder.raycastTarget = false;
+
+        input.SetTextWithoutNotify(FilterLetters(input.text));
+    }
+
+    private char ValidateLetter(string currentText, int characterIndex, char addedCharacter)
+    {
+        return char.IsLetter(addedCharacter) ? addedCharacter : '\0';
+    }
+
+    private string FilterLetters(string value)
+    {
+        if (string.IsNullOrEmpty(value))
+            return string.Empty;
+
+        StringBuilder result = new StringBuilder(MaxNameLength);
+
+        foreach (char character in value)
+        {
+            if (!char.IsLetter(character))
+                continue;
+
+            result.Append(character);
+
+            if (result.Length >= MaxNameLength)
+                break;
+        }
+
+        return result.ToString();
+    }
+
+    private void OnInputChanged(string value)
+    {
+        SanitizeInputField(countryNameInput);
+        SanitizeInputField(currencyNameInput);
+        RefreshInputUI();
+    }
+
+    private void SanitizeInputField(TMP_InputField input)
+    {
+        if (input == null)
+            return;
+
+        string filtered = FilterLetters(input.text);
+
+        if (input.text != filtered)
+            input.SetTextWithoutNotify(filtered);
+    }
+
+    private void RefreshInputUI()
+    {
+        string country = countryNameInput != null ? countryNameInput.text : string.Empty;
+        string currency = currencyNameInput != null ? currencyNameInput.text : string.Empty;
+
+        if (countryNameCounter != null)
+            countryNameCounter.text = country.Length + "/" + MaxNameLength;
+
+        if (currencyNameCounter != null)
+            currencyNameCounter.text = currency.Length + "/" + MaxNameLength;
+
+        if (confirmButton != null)
+            confirmButton.interactable = !string.IsNullOrEmpty(country) && !string.IsNullOrEmpty(currency);
     }
 
     public void NextFlag()
@@ -112,16 +217,20 @@ public class CustomizationManager : MonoBehaviour
             return;
         }
 
+        SanitizeInputField(countryNameInput);
+        SanitizeInputField(currencyNameInput);
+        RefreshInputUI();
+
         string country = countryNameInput.text.Trim();
         string currency = currencyNameInput.text.Trim();
 
-        if (string.IsNullOrWhiteSpace(country))
+        if (string.IsNullOrEmpty(country))
         {
             countryNameInput.Select();
             return;
         }
 
-        if (string.IsNullOrWhiteSpace(currency))
+        if (string.IsNullOrEmpty(currency))
         {
             currencyNameInput.Select();
             return;
