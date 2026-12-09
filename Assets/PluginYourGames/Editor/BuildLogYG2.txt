@@ -1,3 +1,3 @@
-﻿Build path: C:/Users/max.major/My-project/Builds/19.11.2026 First
-Build number: 1
+﻿Build path: D:/Unity Games/My-project/Builds/09.12.2026 Fixed
+Build number: 3
 PluginYG version: 2.0092
